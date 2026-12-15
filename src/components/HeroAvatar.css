@@ -61,5 +61,11 @@
 .hero-avatar-back{
 
     transform:rotateY(180deg);
+    background: radial-gradient(circle at 30% 30%, #1c2432, #0d1117);
+    padding: 12%;
 
+}
+
+.hero-avatar-back img{
+    object-fit: contain;
 }

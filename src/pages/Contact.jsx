@@ -20,7 +20,7 @@ export default function Contact() {
       <p className="mb-4 inline-flex rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
         Get In Touch
       </p>
-      {/* <SectionTitle title="Contact" subtitle="Start a Project" /> */}
+      <SectionTitle title="Contact" subtitle="Start a Project" />
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] items-start">
         <InteractiveCard

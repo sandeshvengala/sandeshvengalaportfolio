@@ -56,6 +56,7 @@ const skillTags = [
 import { motion } from 'framer-motion';
 import InteractiveCard from '../components/InteractiveCard';
 import BackButton from '../components/BackButton';
+import { resumeDownloadUrl } from '../data/siteContent';
 
 const revealTransition = { duration: 0.55, ease: 'easeOut' };
 
@@ -225,7 +226,7 @@ export default function Resume() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={revealTransition}
-          className="flex items-end gap-4"
+          className="flex flex-wrap items-end justify-between gap-4"
         >
           <div>
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">Professional Journey</p>
@@ -233,7 +234,14 @@ export default function Resume() {
               <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">Resume</span>
             </h2>
           </div>
-          <div className="mb-2 h-px flex-1 bg-gradient-to-r from-accent/35 to-transparent" />
+          <div className="mb-2 hidden h-px flex-1 bg-gradient-to-r from-accent/35 to-transparent sm:block" />
+          <a
+            href={resumeDownloadUrl}
+            download="Sandesh-Vengala-Resume.pdf"
+            className="btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-orange-500 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-card transition hover:scale-105"
+          >
+            Download PDF
+          </a>
         </motion.div>
 
         <div className="grid gap-8 lg:grid-cols-2">

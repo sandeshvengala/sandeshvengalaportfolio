@@ -38,7 +38,7 @@ export default function ProjectDetails() {
       <img
         src={project.image}
         alt={project.title}
-        className="mt-10 h-[28rem] w-full rounded-3xl border border-ink/10 object-cover shadow-card dark:border-paper/10"
+        className="mt-10 max-h-[34rem] w-full rounded-3xl border border-ink/10 bg-ink/95 object-contain shadow-card dark:border-paper/10"
       />
 
       {project.video && (

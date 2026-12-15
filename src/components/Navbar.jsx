@@ -7,11 +7,12 @@ const navItems = [
   { label: 'About', to: '/about' },
   { label: 'Resume', to: '/resume' },
   { label: 'Works', to: '/projects' },
-  //{ label: 'Contact', to: '/contact' }
+  { label: 'Contact', to: '/contact' },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const [darkMode, setDarkMode] = useState(() => {
     const stored = localStorage.getItem('portfolio-theme');
@@ -35,6 +36,13 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
         setMobileOpen(false);
@@ -48,32 +56,66 @@ export default function Navbar() {
   const closeMobileMenu = () => setMobileOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-xl transition dark:border-paper/10 dark:bg-ink/70">
-      <nav className="mx-auto flex w-[min(1120px,92vw)] items-center justify-between py-3.5">
-        <Link to="/" className="font-display text-[1.85rem] leading-none tracking-tight">
-          {/* Sandesh Vengala */}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-ink/15 bg-paper/85 shadow-[0_10px_30px_rgba(13,17,23,0.08)] backdrop-blur-2xl dark:border-paper/15 dark:bg-ink/85 dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+          : 'border-ink/10 bg-paper/65 backdrop-blur-xl dark:border-paper/10 dark:bg-ink/65'
+      }`}
+    >
+      <nav className="mx-auto flex w-[min(1120px,92vw)] items-center justify-between py-3">
+        <Link to="/" className="group flex items-center gap-3">
+          <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-ink p-1 shadow-sm ring-1 ring-accent/40 transition-transform duration-300 group-hover:scale-105 group-hover:ring-accent">
+            <img
+              src="/assets/logos/sandeshvisuals.png"
+              alt="Sandesh Visuals"
+              className="h-full w-full object-contain"
+            />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-sm font-bold tracking-tight text-ink dark:text-paper">
+              Sandesh
+            </span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
+              Visuals
+            </span>
+          </span>
         </Link>
 
-        <div className="hidden items-center gap-2 rounded-full border border-ink/10 bg-white/75 px-3 py-2 dark:border-paper/10 dark:bg-ink/40 md:flex">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.17em] transition ${
-                  isActive ? 'bg-accent/10 text-accent' : 'hover:text-accent'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+        <div className="hidden items-center gap-1 rounded-full border border-ink/10 bg-white/75 p-1.5 shadow-sm backdrop-blur-md dark:border-paper/10 dark:bg-ink/50 md:flex">
+          {navItems.map((item) => {
+            const isActive =
+              item.to === '/'
+                ? pathname === '/'
+                : pathname === item.to || pathname.startsWith(`${item.to}/`);
+
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={`relative rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                  isActive
+                    ? 'text-white dark:text-ink'
+                    : 'text-ink/75 hover:text-accent dark:text-paper/75 dark:hover:text-accent'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-accent to-orange-500 shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </NavLink>
+            );
+          })}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-white/70 transition hover:border-accent hover:text-accent dark:border-paper/20 dark:bg-ink/45 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-white/75 transition hover:border-accent hover:text-accent dark:border-paper/20 dark:bg-ink/45 md:hidden"
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
@@ -97,9 +139,10 @@ export default function Navbar() {
             </span>
           </button>
 
-          <button
+          <motion.button
+            whileTap={{ scale: 0.9, rotate: 15 }}
             onClick={() => setDarkMode((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-white/70 transition hover:border-accent hover:text-accent dark:border-paper/20 dark:bg-ink/45"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-white/75 transition hover:border-accent hover:text-accent dark:border-paper/20 dark:bg-ink/45"
             type="button"
             aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -114,7 +157,7 @@ export default function Navbar() {
                 <path d="M20.2 15.4A8.8 8.8 0 1 1 8.6 3.8a7.4 7.4 0 1 0 11.6 11.6Z" />
               </svg>
             )}
-          </button>
+          </motion.button>
         </div>
       </nav>
 
@@ -125,7 +168,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: 'easeInOut' }}
-            className="overflow-hidden border-t border-ink/10 bg-paper/95 shadow-lg backdrop-blur-sm dark:border-paper/10 dark:bg-ink/95 md:hidden"
+            className="overflow-hidden border-t border-ink/10 bg-paper/95 shadow-lg backdrop-blur-md dark:border-paper/10 dark:bg-ink/95 md:hidden"
           >
             <motion.div
               initial={{ y: -8, opacity: 0 }}
@@ -134,7 +177,7 @@ export default function Navbar() {
               transition={{ duration: 0.2 }}
               className="mx-auto flex w-[min(1120px,92vw)] flex-col gap-1 py-4"
             >
-              <p className="px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Menu</p>
+              <p className="px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Navigation</p>
               {navItems.map((item, index) => (
                 <motion.div
                   key={item.to}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Event Poster Design Campaign</title>
+  <desc id="desc">Bold Swiss-editorial event poster framed inside a spotlighted studio showcase.</desc>
+  <defs>
+    <linearGradient id="wallBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#19212d" />
+    </linearGradient>
+    <linearGradient id="posterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f3e8" />
+      <stop offset="100%" stop-color="#efe3cd" />
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+    <filter id="frameShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#wallBg)" />
+  <rect width="1200" height="800" fill="url(#spot)" />
+
+  <!-- Ambient shapes -->
+  <circle cx="190" cy="640" r="190" fill="#1f7a6c" fill-opacity="0.16" />
+  <circle cx="1010" cy="180" r="170" fill="#d97706" fill-opacity="0.18" />
+
+  <!-- Framed Vertical Poster -->
+  <g transform="translate(360, 56)" filter="url(#frameShadow)">
+    <rect width="480" height="688" rx="16" fill="#090c11" stroke="#334155" stroke-width="2" />
+    <rect x="20" y="20" width="440" height="648" rx="8" fill="url(#posterGrad)" />
+
+    <!-- Swiss geometric artwork inside poster -->
+    <rect x="44" y="44" width="392" height="22" fill="#0d1117" />
+    <text x="54" y="60" font-family="Space Grotesk, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#fbbf24">HYDERABAD LIVE EDITION • 2026</text>
+
+    <circle cx="240" cy="255" r="145" fill="#0d1117" />
+    <circle cx="285" cy="235" r="110" fill="url(#accentBar)" fill-opacity="0.92" />
+    <circle cx="190" cy="295" r="78" fill="#1f7a6c" fill-opacity="0.9" />
+    <path d="M96 340 L384 165" stroke="#f8f3e8" stroke-width="3" stroke-dasharray="10 6" />
+
+    <text x="44" y="464" font-family="Space Grotesk, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2" fill="#0d1117">VISUAL</text>
+    <text x="44" y="524" font-family="Space Grotesk, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2" fill="#d97706">SUMMIT</text>
+    <line x1="44" y1="548" x2="436" y2="548" stroke="#0d1117" stroke-opacity="0.2" stroke-width="2" />
+    <text x="44" y="582" font-family="DM Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#0d1117">MOTION • DESIGN • STORYTELLING</text>
+    <text x="44" y="612" font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#475569">CURATED BY SANDESH VISUALS &amp; THE STUDENT SPOT</text>
+    <rect x="336" y="574" width="100" height="40" rx="20" fill="#0d1117" />
+    <text x="356" y="599" font-family="Space Grotesk, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#fbbf24">PASS</text>
+  </g>
+</svg>

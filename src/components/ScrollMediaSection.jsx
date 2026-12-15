@@ -1,77 +1,66 @@
 ﻿import { useMemo, useState } from 'react';
-import InteractiveCard from './InteractiveCard';
+import { motionReels } from '../data/creativeMedia';
+import { ScrollFocusFrame, ScrollReelFeed } from './ScrollSpotlight';
 
-const sampleThemes = {
-  realistic: [
+const showcaseThemes = {
+  photography: [
     {
-      title: 'Indian Wedding Photography',
-      src: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=800&q=80'
+      title: 'Studio Director Portrait (85mm)',
+      src: '/assets/images/photography/photo-portrait-studio.jpg',
     },
     {
-      title: 'Diwali Festival Lights',
-      src: 'https://images.unsplash.com/photo-1608500218802-4f58e8e5b7f3?auto=format&fit=crop&w=800&q=80'
+      title: 'Heritage Alley — Golden Hour',
+      src: '/assets/images/photography/photo-street-golden.jpg',
     },
     {
-      title: 'Indian Street Market',
-      src: 'https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=800&q=80'
-    }
+      title: 'Monsoon Mist & Sunbreak',
+      src: '/assets/images/photography/photo-nature-monsoon.jpg',
+    },
   ],
   poster: [
     {
-      title: 'Bollywood Style Poster',
-      src: 'https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?auto=format&fit=crop&w=800&q=80'
+      title: 'Prime Developer Centro Plaza',
+      src: '/assets/media/graphic-design/prime-developer-centro-plaza.jpg',
     },
     {
-      title: 'Holi Color Poster',
-      src: 'https://images.unsplash.com/photo-1611078489935-0cb964de46d6?auto=format&fit=crop&w=800&q=80'
+      title: 'Hyderabad Student Workshop',
+      src: '/assets/media/graphic-design/student-workshop-hyderabad.jpg',
     },
     {
-      title: 'Indian Product Ad',
-      src: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=800&q=80'
-    }
-  ]
+      title: 'Ugadi Festival Visual',
+      src: '/assets/media/graphic-design/ugadi.jpeg',
+    },
+  ],
 };
 
-const sampleVideos = [
-  {
-    title: 'Indian Wedding Style Reel',
-    src: 'https://cdn.coverr.co/videos/coverr-indian-wedding-5176/1080p.mp4'
-  },
-  {
-    title: 'Festival Celebration (India vibe)',
-    src: 'https://cdn.coverr.co/videos/coverr-holi-colors-1576/1080p.mp4'
-  },
-  {
-    title: 'Product Ad Style',
-    src: 'https://cdn.coverr.co/videos/coverr-happy-woman-shopping-5173/1080p.mp4'
-  }
-];
-
 export default function ScrollMediaSection() {
-  const [theme, setTheme] = useState('realistic');
+  const [theme, setTheme] = useState('photography');
 
-  const sampleImages = useMemo(() => sampleThemes[theme] ?? sampleThemes.realistic, [theme]);
+  const sampleImages = useMemo(
+    () => showcaseThemes[theme] ?? showcaseThemes.photography,
+    [theme]
+  );
 
   return (
     <section className="mx-auto w-[min(1120px,92vw)] py-14 md:py-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="mb-2 text-sm uppercase tracking-[0.2em] text-accent">Media Showcase</p>
-          <h2 className="font-display text-4xl leading-tight md:text-5xl">Sample Images and Videos</h2>
+          <h2 className="font-display text-4xl leading-tight md:text-5xl">Featured Frames &amp; Motion Reels</h2>
         </div>
 
         <div className="inline-flex rounded-full border border-ink/15 bg-white/75 p-1 text-xs font-semibold uppercase tracking-[0.12em] shadow-sm dark:border-paper/15 dark:bg-ink/60">
           <button
             type="button"
-            onClick={() => setTheme('realistic')}
+            onClick={() => setTheme('photography')}
             className={`rounded-full px-3 py-2 transition ${
-              theme === 'realistic'
+              theme === 'photography'
                 ? 'bg-accent text-white'
                 : 'text-ink/70 hover:text-accent dark:text-paper/70 dark:hover:text-accent'
             }`}
-            aria-pressed={theme === 'realistic'}
+            aria-pressed={theme === 'photography'}
           >
-            Realistic Photo
+            Photography
           </button>
           <button
             type="button"
@@ -83,49 +72,24 @@ export default function ScrollMediaSection() {
             }`}
             aria-pressed={theme === 'poster'}
           >
-            Graphic Poster
+            Graphic Posters
           </button>
         </div>
       </div>
 
-      <div className="mb-10 grid gap-6 md:grid-cols-3">
-        {sampleImages.map((item, index) => (
-          <InteractiveCard
+      <div className="mx-auto mb-14 max-w-2xl space-y-6">
+        {sampleImages.map((item) => (
+          <ScrollFocusFrame
             key={item.title}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-card dark:border-paper/10 dark:bg-ink/40"
+            className="overflow-hidden rounded-3xl border border-ink/10 bg-white dark:border-paper/15 dark:bg-ink/40"
           >
-            <img src={item.src} alt={item.title} className="h-56 w-full object-cover" loading="lazy" />
-            <p className="px-4 py-3 text-sm font-semibold">{item.title}</p>
-          </InteractiveCard>
+            <img src={item.src} alt={item.title} className="max-h-[70vh] w-full object-contain bg-ink/95" loading="lazy" />
+            <p className="px-5 py-3.5 font-display text-base font-bold">{item.title}</p>
+          </ScrollFocusFrame>
         ))}
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {sampleVideos.map((item, index) => (
-          <InteractiveCard
-            key={item.title}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="overflow-hidden rounded-2xl border border-ink/10 bg-black shadow-card dark:border-paper/10"
-          >
-            <video
-              className="h-56 w-full object-cover"
-              src={item.src}
-              controls
-              preload="metadata"
-              playsInline
-            />
-            <p className="px-4 py-3 text-sm font-semibold text-white/90">{item.title}</p>
-          </InteractiveCard>
-        ))}
-      </div>
+      <ScrollReelFeed reels={motionReels} />
     </section>
   );
 }
-
